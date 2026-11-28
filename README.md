@@ -6,192 +6,268 @@
 <title>ZeroLoss Arb</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#0b1020;color:#edf2ff;font-family:Arial,sans-serif}
-.container{max-width:850px;margin:auto;padding:16px}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
-.logo{background:#35d5a0;color:#07121d;font-weight:bold;padding:12px;border-radius:12px}
-h1{font-size:22px;margin:0 0 4px}
-h2{font-size:17px}
-.muted{color:#98a6c3;font-size:13px}
-.card{background:#121b2e;border:1px solid #26344d;border-radius:16px;padding:16px;margin:12px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.highlight{background:#132b39}
-.big{font-size:26px;font-weight:bold;margin-top:8px}
-label{display:block;color:#9baac7;font-size:13px;margin:10px 0 5px}
-input{width:100%;background:#091224;color:white;border:1px solid #293954;border-radius:10px;padding:12px;font-size:16px}
-button{width:100%;padding:13px;border:0;border-radius:11px;background:#35d5a0;color:#06121b;font-weight:bold;font-size:16px;margin-top:14px}
-.secondary{background:#24334c;color:white}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td{padding:10px 4px;border-bottom:1px solid #27344d}
-.green{color:#35d5a0}
-.red{color:#ff7185}
-.notice{background:#0a1426;border:1px dashed #293954;padding:12px;border-radius:12px;color:#9baac7;font-size:12px;line-height:1.5}
-@media(max-width:480px){.container{padding:12px}.big{font-size:23px}}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#0b1120;
+  color:#e5e7eb;
+}
+header{
+  padding:22px 16px;
+  text-align:center;
+  background:#111827;
+  border-bottom:1px solid #263244;
+}
+h1{margin:0;color:#38bdf8}
+header p{color:#94a3b8;margin:8px 0 0}
+main{max-width:850px;margin:auto;padding:18px}
+.card{
+  background:#111827;
+  border:1px solid #273449;
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:16px;
+}
+h2{margin-top:0;color:#38bdf8}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+label{display:block;font-size:13px;color:#94a3b8}
+input{
+  width:100%;
+  padding:12px;
+  margin-top:6px;
+  border-radius:8px;
+  border:1px solid #334155;
+  background:#0b1120;
+  color:white;
+  font-size:16px;
+}
+button{
+  width:100%;
+  padding:14px;
+  border:0;
+  border-radius:9px;
+  margin-top:12px;
+  background:#0284c7;
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+}
+button.secondary{background:#334155}
+.result{
+  padding:14px;
+  background:#0b1120;
+  border-radius:10px;
+  margin-top:10px;
+}
+.result strong{color:#38bdf8}
+.profit{color:#4ade80;font-size:24px}
+.loss{color:#f87171;font-size:24px}
+small{color:#94a3b8}
+.history-item{
+  padding:12px;
+  border-bottom:1px solid #263244;
+}
+footer{
+  text-align:center;
+  padding:20px;
+  color:#64748b;
+  font-size:12px;
+}
+@media(max-width:500px){
+  .grid{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
-<div class="container">
+
 <header>
-<div>
-<div style="display:flex;align-items:center;gap:10px">
-<div class="logo">Z</div>
-<div>
 <h1>ZeroLoss Arb</h1>
-<div class="muted">Painel de arbitragem</div>
-</div>
-</div>
-</div>
-<div class="muted">SIMULAÇÃO</div>
+<p>Simulador de arbitragem</p>
 </header>
 
+<main>
+
+<div class="card">
+<h2>Dados da operação</h2>
+
 <div class="grid">
-<div class="card highlight">
-<div class="muted">Capital de referência</div>
-<div class="big" id="capitalShow">$1,000.00</div>
-</div>
-<div class="card highlight">
-<div class="muted">Lucro líquido</div>
-<div class="big" id="profitShow">$0.00</div>
-</div>
-</div>
-
-<div class="card">
-<h2>Simulador de oportunidade</h2>
-
+<div>
 <label>Capital (USD)</label>
-<input id="capital" type="number" value="1000" step="0.01">
-
-<label>Quantidade do ativo</label>
-<input id="quantity" type="number" value="20" step="0.000001">
-
+<input id="capital" type="number" value="1000">
+</div>
+<div>
+<label>Quantidade</label>
+<input id="quantity" type="number" value="1">
+</div>
+<div>
 <label>Preço de compra (USD)</label>
-<input id="buy" type="number" value="50" step="0.000001">
-
+<input id="buy" type="number" value="100" step="0.01">
+</div>
+<div>
 <label>Preço de venda (USD)</label>
-<input id="sell" type="number" value="50.20" step="0.000001">
-
+<input id="sell" type="number" value="105" step="0.01">
+</div>
+<div>
 <label>Taxa de compra (%)</label>
-<input id="buyFee" type="number" value="0.1" step="0.001">
-
+<input id="buyFee" type="number" value="0.1" step="0.01">
+</div>
+<div>
 <label>Taxa de venda (%)</label>
-<input id="sellFee" type="number" value="0.1" step="0.001">
+<input id="sellFee" type="number" value="0.1" step="0.01">
+</div>
+<div>
+<label>Retirada (USD)</label>
+<input id="withdraw" type="number" value="0">
+</div>
+<div>
+<label>Depósito (USD)</label>
+<input id="deposit" type="number" value="0">
+</div>
+</div>
 
-<label>Taxa de saque (USD)</label>
-<input id="withdrawFee" type="number" value="0.50" step="0.01">
-
-<label>Taxa de depósito (USD)</label>
-<input id="depositFee" type="number" value="0.50" step="0.01">
-
-<button onclick="calculate()">CALCULAR RESULTADO</button>
-<button class="secondary" onclick="resetTest()">RESTAURAR TESTE</button>
+<button onclick="calculate()">Calcular operação</button>
 </div>
 
 <div class="card">
-<h2>Detalhamento dos custos</h2>
-<table>
-<tr><td>Valor da compra</td><td id="buyTotal">$0.00</td></tr>
-<tr><td>Taxa de compra</td><td id="buyCost">$0.00</td></tr>
-<tr><td>Valor da venda</td><td id="sellTotal">$0.00</td></tr>
-<tr><td>Taxa de venda</td><td id="sellCost">$0.00</td></tr>
-<tr><td>Saque + depósito</td><td id="transferCost">$0.00</td></tr>
-<tr><td><b>Resultado líquido</b></td><td id="net">$0.00</td></tr>
-</table>
+<h2>Resultado</h2>
 
-<div class="notice" id="status" style="margin-top:12px">
-Aguardando cálculo.
+<div class="result">
+Compra: <strong id="buyTotal">US$ 0.00</strong>
+</div>
+
+<div class="result">
+Venda: <strong id="sellTotal">US$ 0.00</strong>
+</div>
+
+<div class="result">
+Custos: <strong id="costs">US$ 0.00</strong>
+</div>
+
+<div class="result">
+Resultado líquido:
+<div id="profit" class="profit">US$ 0.00</div>
+</div>
+
+<div class="result">
+Retorno:
+<strong id="returnPct">0.00%</strong>
 </div>
 </div>
 
 <div class="card">
-<h2>Histórico de simulações</h2>
-<table>
-<thead>
-<tr><td>Compra</td><td>Venda</td><td>Resultado</td></tr>
-</thead>
-<tbody id="history">
-<tr><td colspan="3" class="muted">Nenhuma simulação.</td></tr>
-</tbody>
-</table>
+<h2>Histórico</h2>
+<div id="history"></div>
+<button class="secondary" onclick="clearHistory()">
+Limpar histórico
+</button>
 </div>
 
-<div class="notice">
-Protótipo de demonstração. Não conectado a corretoras.
-Preços inseridos manualmente. Não executa ordens nem garante lucro.
-As taxas precisam ser verificadas nas corretoras.
+<div class="card">
+<small>
+Este sistema é apenas um simulador. Os valores são inseridos
+manualmente. Não existe conexão com corretoras, execução
+de operações reais ou garantia de lucro.
+</small>
 </div>
-</div>
+
+</main>
+
+<footer>
+ZeroLoss Arb — Simulação demonstrativa
+</footer>
 
 <script>
-function money(n){
-return new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n);
+function money(value){
+  return "US$ "+Number(value).toFixed(2);
 }
 
 function calculate(){
-let capital=Number(document.getElementById("capital").value)||0;
-let qty=Number(document.getElementById("quantity").value)||0;
-let buy=Number(document.getElementById("buy").value)||0;
-let sell=Number(document.getElementById("sell").value)||0;
-let bf=(Number(document.getElementById("buyFee").value)||0)/100;
-let sf=(Number(document.getElementById("sellFee").value)||0)/100;
-let wf=Number(document.getElementById("withdrawFee").value)||0;
-let df=Number(document.getElementById("depositFee").value)||0;
+  const capital = Number(document.getElementById("capital").value);
+  const quantity = Number(document.getElementById("quantity").value);
+  const buy = Number(document.getElementById("buy").value);
+  const sell = Number(document.getElementById("sell").value);
+  const buyFee = Number(document.getElementById("buyFee").value)/100;
+  const sellFee = Number(document.getElementById("sellFee").value)/100;
+  const withdraw = Number(document.getElementById("withdraw").value);
+  const deposit = Number(document.getElementById("deposit").value);
 
-let buyTotal=buy*qty;
-let buyCost=buyTotal*bf;
-let sellTotal=sell*qty;
-let sellCost=sellTotal*sf;
-let transferCost=wf+df;
-let net=sellTotal-sellCost-buyTotal-buyCost-transferCost;
+  if(quantity<=0 || buy<=0 || sell<=0){
+    alert("Informe valores válidos.");
+    return;
+  }
 
-document.getElementById("capitalShow").textContent=money(capital);
-document.getElementById("profitShow").textContent=money(net);
-document.getElementById("buyTotal").textContent=money(buyTotal);
-document.getElementById("buyCost").textContent=money(buyCost);
-document.getElementById("sellTotal").textContent=money(sellTotal);
-document.getElementById("sellCost").textContent=money(sellCost);
-document.getElementById("transferCost").textContent=money(transferCost);
-document.getElementById("net").textContent=money(net);
+  const purchase = quantity*buy;
+  const sale = quantity*sell;
+  const fees = purchase*buyFee + sale*sellFee;
+  const costs = fees+withdraw+deposit;
+  const net = sale-purchase-costs;
+  const percent = purchase>0 ? (net/purchase)*100 : 0;
 
-let status=document.getElementById("status");
+  document.getElementById("buyTotal").textContent=money(purchase);
+  document.getElementById("sellTotal").textContent=money(sale);
+  document.getElementById("costs").textContent=money(costs);
 
-if(net>0){
-status.textContent="Resultado positivo nesta simulação, após as taxas informadas. Não é garantia de lucro real.";
-status.className="notice green";
-}else if(net<0){
-status.textContent="Resultado negativo: as taxas e custos superam a diferença de preço.";
-status.className="notice red";
-}else{
-status.textContent="Resultado zerado nesta simulação.";
-status.className="notice";
+  const profitElement=document.getElementById("profit");
+  profitElement.textContent=money(net);
+  profitElement.className=net>=0 ? "profit" : "loss";
+
+  document.getElementById("returnPct").textContent=
+    percent.toFixed(2)+"%";
+
+  const record={
+    date:new Date().toLocaleString("pt-BR"),
+    capital,
+    quantity,
+    buy,
+    sell,
+    net,
+    percent
+  };
+
+  let history=JSON.parse(localStorage.getItem("zl_history")||"[]");
+  history.unshift(record);
+  history=history.slice(0,50);
+  localStorage.setItem("zl_history",JSON.stringify(history));
+
+  renderHistory();
 }
 
-let history=document.getElementById("history");
+function renderHistory(){
+  const history=JSON.parse(localStorage.getItem("zl_history")||"[]");
+  const element=document.getElementById("history");
 
-if(history.querySelector("td[colspan]")){
-history.innerHTML="";
+  if(history.length===0){
+    element.innerHTML="<small>Nenhuma simulação registrada.</small>";
+    return;
+  }
+
+  element.innerHTML=history.map(item=>`
+    <div class="history-item">
+      <small>${item.date}</small><br>
+      Compra: ${money(item.buy)} |
+      Venda: ${money(item.sell)}<br>
+      Resultado:
+      <strong style="color:${item.net>=0?'#4ade80':'#f87171'}">
+        ${money(item.net)}
+      </strong>
+      (${item.percent.toFixed(2)}%)
+    </div>
+  `).join("");
 }
 
-let row=document.createElement("tr");
-
-row.innerHTML="<td>"+money(buy)+"</td><td>"+money(sell)+"</td><td class='"+(net>=0?"green":"red")+"'>"+money(net)+"</td>";
-
-history.prepend(row);
+function clearHistory(){
+  if(confirm("Deseja apagar todo o histórico?")){
+    localStorage.removeItem("zl_history");
+    renderHistory();
+  }
 }
 
-function resetTest(){
-document.getElementById("capital").value=1000;
-document.getElementById("quantity").value=20;
-document.getElementById("buy").value=50;
-document.getElementById("sell").value=50.20;
-document.getElementById("buyFee").value=0.1;
-document.getElementById("sellFee").value=0.1;
-document.getElementById("withdrawFee").value=0.50;
-document.getElementById("depositFee").value=0.50;
-calculate();
-}
-
-calculate();
+renderHistory();
 </script>
+
 </body>
 </html>
-It was only came
